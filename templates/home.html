@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1 class="mb-4">
+        Gene Expression Analysis Portal
+    </h1>
+
+    <p class="lead">
+        Analyze biological datasets using computational methods.
+    </p>
+
+    <hr>
+
+    <h2 class="mt-4">
+        Analysis Projects
+    </h2>
+
+    <h4>
+        Total Projects: {{ project_count }}
+    </h4>
+
+    {% for project in projects %}
+
+    <div class="card shadow my-4">
+
+        <div class="card-body">
+
+
+            <h3 class="card-title">
+
+            {{ project.title }}
+
+            </h3>
+
+
+            <p class="card-text">
+
+             {{ project.description }}
+
+            </p>
+
+
+            <hr>
+
+
+            <small class="text-muted">
+
+                Created:
+                {{ project.created_at }}
+
+            </small>
+
+
+            <br>
+
+
+            <small class="text-muted">
+
+                Updated:
+                {{ project.updated_at }}
+
+            </small>
+
+
+            <br><br>
+
+
+            <button class="btn btn-primary">
+
+                View Project
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
+
