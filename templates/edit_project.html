@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<h2>Edit Project</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Title
+
+</label>
+
+<input
+type="text"
+name="title"
+class="form-control"
+value="{{ project.title }}"
+>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Description
+
+</label>
+
+<textarea
+name="description"
+class="form-control"
+rows="5"
+>{{ project.description }}</textarea>
+
+</div>
+
+<button
+class="btn btn-success"
+type="submit"
+>
+
+Save Changes
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}
